@@ -14,8 +14,10 @@ class OrganismDetailResource extends OrganismResource
      */
     public function toArray(Request $request): array
     {
-        return array_merge(parent::toArray($request), [
-            'text' => $this->text
-        ]);
+        return array_merge([
+            'category_id' => $this->category_id,
+            'photo' => $this->photo,
+            'criterion_id' => $this->criterion_id,
+        ], $this->localizeFields(['name', 'text'], OrganismTranslationResource::class));
     }
 }

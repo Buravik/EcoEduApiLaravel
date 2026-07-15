@@ -16,7 +16,8 @@ class OrganismTranslationResource extends JsonResource
     {
         return [
             'locale' => $this->locale,
-            'name' => $this->name
+            'name' => $this->name,
+            'text' => $this->text
         ];
     }
 }

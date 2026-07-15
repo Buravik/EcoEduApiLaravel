@@ -14,6 +14,6 @@ class OrganismResource extends JsonResource
             'category_id' => $this->category_id,
             'photo' => $this->photo,
             'criterion_id' => $this->criterion_id,
-        ], $this->localizeFields(['name','text'], OrganismTranslationResource::class));
+        ], $this->localizeFields(['name'], OrganismTranslationResource::class));
     }
 }
