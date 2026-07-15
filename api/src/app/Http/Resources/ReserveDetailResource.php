@@ -26,6 +26,6 @@ class ReserveDetailResource extends ReserveResource
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
             'type' => $this->type
-        ], $this->localizeFields(['name', 'text'], OrganismTranslationResource::class));
+        ], $this->localizeFields(['name', 'text'], ReserveDetailResource::class));
     }
 }

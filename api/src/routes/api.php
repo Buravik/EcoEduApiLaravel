@@ -49,5 +49,6 @@ Route::prefix('v1')->middleware('apikey')->group(function () {
     Route::get('/contents', [ContentController::class, 'index']);
     Route::get('/contents/{content}', [ContentController::class, 'show']);
     Route::get('/reserves', [ReserveController::class, 'index']);
+    Route::get('/reserves/{reserve}', [ReserveController::class, 'show']);
     // все v1-маршруты здесь
 });

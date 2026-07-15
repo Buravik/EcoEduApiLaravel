@@ -16,8 +16,7 @@ class ReserveTranslationResource extends JsonResource
     {
         return [
             'locale' => $this->locale,
-            'name' => $this->name,
-            'text' => $this->text
+            'name' => $this->name
         ];
     }
 }

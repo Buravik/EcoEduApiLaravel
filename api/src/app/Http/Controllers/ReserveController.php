@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ReserveDetailResource;
 use Illuminate\Http\Request;
 use App\Models\Reserve;
 use App\Http\Resources\ReserveResource;
@@ -27,9 +28,9 @@ class ReserveController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Reserve $reserve)
     {
-        //
+        return new ReserveDetailResource($reserve);
     }
 
     /**
