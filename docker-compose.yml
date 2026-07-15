@@ -1,0 +1,35 @@
+services:
+  ecoedu-api:
+    build: ./api
+    container_name: ecoedu-api
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./api/src:/var/www/html
+    networks:
+      - ailingo_private
+      - ecoedu_internal
+
+  ecoedu-db:
+    image: postgres:16
+    container_name: ecoedu-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ecoedu
+      POSTGRES_USER: ecoedu
+      POSTGRES_PASSWORD: changeme_strong_password
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - ecoedu_pgdata:/var/lib/postgresql/data
+    networks:
+      - ecoedu_internal
+
+volumes:
+  ecoedu_pgdata:
+
+networks:
+  ailingo_private:
+    external: true
+  ecoedu_internal:
+    driver: bridge
