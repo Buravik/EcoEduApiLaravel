@@ -12,6 +12,7 @@ class OrganismDetailResource extends OrganismResource
      *
      * @return array<string, mixed>
      */
+
     public function toArray(Request $request): array
     {
         return array_merge([
