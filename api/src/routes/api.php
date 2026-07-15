@@ -15,6 +15,7 @@ use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CriterionController;
 use App\Http\Controllers\OrganismController;
+use App\Http\Controllers\ContentController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -44,5 +45,6 @@ Route::prefix('v1')->middleware('apikey')->group(function () {
     Route::get('/criteria',     [CriterionController::class, 'index']);
     Route::get('/organisms',    [OrganismController::class, 'index']);
     Route::get('/organisms/{organism}', [OrganismController::class, 'show']);
+    Route::get('/contents', [ContentController::class, 'index']);
     // все v1-маршруты здесь
 });
