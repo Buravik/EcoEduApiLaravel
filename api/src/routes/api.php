@@ -16,6 +16,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CriterionController;
 use App\Http\Controllers\OrganismController;
 use App\Http\Controllers\ContentController;
+use App\Http\Controllers\ReserveController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -46,5 +47,7 @@ Route::prefix('v1')->middleware('apikey')->group(function () {
     Route::get('/organisms',    [OrganismController::class, 'index']);
     Route::get('/organisms/{organism}', [OrganismController::class, 'show']);
     Route::get('/contents', [ContentController::class, 'index']);
+    Route::get('/contents/{content}', [ContentController::class, 'show']);
+    Route::get('/reserves', [ReserveController::class, 'index']);
     // все v1-маршруты здесь
 });

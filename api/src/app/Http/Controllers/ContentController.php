@@ -15,9 +15,13 @@ class ContentController extends Controller
     public function index(Request $request)
     {
         $query = Content::query();
+        $sectionId = $request->query('section_id');
         if ($request->has('lang') && $request->input('lang') !== '') {
             $langCode = $request->input('lang');
             $query->whereHas('language', fn($q) => $q->where('code', $langCode));
+        }
+        if ($sectionId) {
+            $query->where('section_id', $sectionId);
         }
         $contents = $query->paginate(20);
         return ContentResource::collection($contents);
